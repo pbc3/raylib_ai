@@ -1,7 +1,17 @@
 
 To Run:
-Download release build, launch executable.
+Download release build, extract zip and launch.
 
+To build:
+Requirements:
+Windows x64
+MSYS2 (CLANG64 environment)
+Clang (C++20)
+CMake 3.22 or later
+Ninja
+
+cmake --preset release
+cmake --build --preset release
 
 CONTROLS:
 WASD - Movement
@@ -35,3 +45,5 @@ The guard has states : Guard, Investigate, Engage, Flee, Heal
 Advanced Implementation
 Option A - probalistic damage modelling. i implemented a symmetric 2d6 damage modifier centered around the base damage of 20, with an additional 10 percent critical hit chance. - [player.cpp](player.cpp)
 Option C - I added 3 terrain types, normal ground, water and a fast tile. fast ground carries a weight of 1, normal ground 2, and water 4. This influences path finding for the enemies, as they opt to go on the fast tile where possible.
+
+
