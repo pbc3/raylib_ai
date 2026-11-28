@@ -52,9 +52,6 @@ int main() {
         if (IsKeyPressed(KEY_R)) {
             level.restart_level();
         }
-            if(IsKeyPressed(KEY_P)){
-        std::cout << level.player.world_pos.x << " , " << level.player.world_pos.y;
-    }
         if (IsKeyPressed(KEY_B)) {
             draw_debug = !draw_debug;
         }

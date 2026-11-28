@@ -55,8 +55,8 @@ struct Vec2 {
     }
     Vec2 operator*(float scalar) { return {x * scalar, y * scalar}; }
     Vec2& operator/=(float scalar) {
-        x /= 2;
-        y /= 2;
+        x /= scalar;
+        y /= scalar;
         return *this;
     }
     Vec2& operator+=(Vec2 rhs) {

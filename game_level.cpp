@@ -11,6 +11,27 @@ void update_enemies(Arena& arena, std::vector<Bullet>& bullets, Player& player,
     for (Enemy& enemy : enemies) {
         enemy.update(arena, player, dt, bullets);
     }
+    for(Enemy& enemy : enemies){
+        Vec2& world_pos = enemy.world_pos;
+        for(Enemy& e : enemies){
+            if(&enemy == &e){
+                continue;
+            }
+             float size = e.size;
+            Vec2 enemy = centre_to_top_left(world_pos,size);
+            Vec2 other = centre_to_top_left(e.world_pos,size);
+            
+            bool overlap = CheckCollisionRecs({enemy.x,enemy.y,size,size},{other.x,other.y,size,size});
+            if(overlap){
+                Vec2 dir = world_pos - e.world_pos;
+                dir.normalise();
+                Vec2 candidate_pos = world_pos + dir * 2;
+                if(valid_movement(arena,candidate_pos,e.size)){
+                    world_pos = candidate_pos;
+                }
+            }
+        }
+    }
 }
 Entity* hit_entity(Player& player, std::vector<Enemy>& enemies, Bullet& bullet) {
     // loop over each enemy, and then the player. see if the bullet collides

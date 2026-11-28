@@ -55,7 +55,7 @@ void EnemyStateMachine::update_enemy_A(Enemy& agent, float dt, Arena& arena, Pla
             // this currently makes it twitch backwards...
             change_state(agent, arena, EnemyState::PATROL, player);
         }
-        if (chase_result == MovementState::BLOCKED || chase_result == MovementState::NO_PATH) {
+        if (chase_result == MovementState::NO_PATH) {
             if (replan_timer < 3.0f) {
                 replan_timer += dt;
             } else {
