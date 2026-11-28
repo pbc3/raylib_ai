@@ -146,7 +146,7 @@ void GameLevel::restart_level() {
     player.world_pos = {48.4345 , 49.9292};
     player.velocity = {310, 310};
     player.size = 24.f;
-    player.health = 250.f;
+    player.health = 150.f;
     player.team = Team::PLAYER;
     player.dead = false;
 

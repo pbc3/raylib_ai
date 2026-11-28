@@ -114,6 +114,9 @@ void update_artefacts(std::array<ArtefactSet, 6> &artefact_sets,
   for (ArtefactSet &af_set : artefact_sets) {
     for (Artefact &af : af_set.artefacts) {
       if (player.world_pos.distance(af.world_pos) < 25.f) {
+        if(af.collected == false){
+        player.health += 15.f;
+        }
         af.collected = true;
       }
     }

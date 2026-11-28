@@ -49,7 +49,7 @@ void draw_player_health(Player& player) {
     static float height = 6.f;
     float x = player.world_pos.x - width / 2;
     float y = player.world_pos.y - player.size / 2 - 12.f;
-    float health_fill = std::clamp(player.health / 250.f, 0.f, 1.f);
+    float health_fill = std::clamp(player.health / 150.f, 0.f, 1.f);
     DrawRectangleRec({x, y, width, height}, DARKGRAY);
     DrawRectangleRec({x, y, width * health_fill, height}, GREEN);
     DrawRectangleLines(x, y, width, height, BLACK);
