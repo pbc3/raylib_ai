@@ -17,7 +17,7 @@ void draw_enemies(Arena& arena, std::vector<Enemy>& enemies, bool debug) {
         draw_enemy_info(enemy);
         Vec2 enemy_top_left = centre_to_top_left(enemy.world_pos, enemy.size);
         DrawRectangleV(*reinterpret_cast<Vector2*>(&enemy_top_left), {enemy.size, enemy.size},
-                       enemy.type == EnemyType::GUARD ? GUARD_COLOURS[enemy.id]
+                       enemy.type == EnemyType::GUARD ? GUARD_COLOURS[enemy.guard_zone]
                                                       : CHASER_COLOURS[enemy.id]);
         colour_idx++;
         if (debug) {
@@ -77,7 +77,6 @@ void Renderer::render(GameLevel& level, Camera2D& camera, Vec2 mouse_dir, bool d
                        RAYWHITE);
     draw_player_triangle(level.player, mouse_dir);
     draw_enemy_triangles(level.enemies);
-    DrawText(TextFormat("health:%f", level.player.health), 0, 30, 25, RED);
 
     draw_artefacts(level.artefact_tiles);
     draw_closed_doors(*this, level.arena, level.door_tiles);

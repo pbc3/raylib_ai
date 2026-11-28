@@ -56,7 +56,7 @@ void update_bullets(Arena& arena, std::vector<Bullet>& bullets, Player& player,
 
 void spawn_enemy_A(std::vector<Enemy>& enemies, Arena& arena, Player& player) {
     Vec2 random_spawn = arena.random_pos();
-    while (random_spawn.distance(player.world_pos) < 128.f) {
+    while (random_spawn.distance(player.world_pos) < 256.f) {
         random_spawn = arena.random_pos();
     }
     Enemy enemy{};
@@ -122,7 +122,7 @@ void GameLevel::restart_level() {
 
     door_tiles.clear();
 
-    player.world_pos = {50, 150};
+    player.world_pos = {48.4345 , 49.9292};
     player.velocity = {310, 310};
     player.size = 24.f;
     player.health = 250.f;

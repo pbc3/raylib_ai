@@ -88,11 +88,10 @@ void EnemyStateMachine::update_enemy_A(Enemy& agent, float dt, Arena& arena, Pla
             change_state(agent, arena, EnemyState::HEAL, player);
         }
         if (move_res == MovementState::BLOCKED || move_res == MovementState::NO_PATH) {
-            if (replan_timer < 3.0f) {
-                replan_timer += dt;
-            } else {
-                agent.replan(arena, agent.perceptions.last_seen_player);
-                replan_timer = 0.f;
+            if (agent.perceptions.spotted_player) {
+                Vec2 new_cover = find_cover(arena, agent, player); // try again
+                agent.replan(arena, new_cover);
+                break;
             }
         }
         break;
@@ -271,10 +270,11 @@ void EnemyStateMachine::on_enter(Enemy& agent, Arena& arena, Player& player) {
         break;
     }
     case EnemyState::HEAL: {
-        agent.velocity /= 2;
+        agent.velocity = {160.f, 160.f};
+        break;
     }
     case EnemyState::FLEE: {
-        agent.velocity *= 2;
+        agent.velocity = {320.f, 320.f};
         agent.current_flee_zone = (agent.current_flee_zone + 1) % agent.flee_zones.size();
         int flee_tile = agent.flee_zones[agent.current_flee_zone];
         Vec2 flee_spot = arena.tile_to_world(flee_tile);
