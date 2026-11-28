@@ -55,7 +55,7 @@ void EnemyStateMachine::update_enemy_A(Enemy& agent, float dt, Arena& arena, Pla
             // this currently makes it twitch backwards...
             change_state(agent, arena, EnemyState::PATROL, player);
         }
-        if (chase_result == MovementState::NO_PATH) {
+        if (chase_result == MovementState::NO_PATH || chase_result == MovementState::BLOCKED) {
             if (replan_timer < 3.0f) {
                 replan_timer += dt;
             } else {
@@ -89,9 +89,15 @@ void EnemyStateMachine::update_enemy_A(Enemy& agent, float dt, Arena& arena, Pla
         }
         if (move_res == MovementState::BLOCKED || move_res == MovementState::NO_PATH) {
             if (agent.perceptions.spotted_player) {
+                if(replan_timer < 0.0f){
                 Vec2 new_cover = find_cover(arena, agent, player); // try again
                 agent.replan(arena, new_cover);
+                replan_timer = 3.0f;
                 break;
+                }
+                else{
+                    replan_timer -= dt;
+                }
             }
         }
         break;
