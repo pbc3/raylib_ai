@@ -10,29 +10,31 @@ void update_enemies(Arena& arena, std::vector<Bullet>& bullets, Player& player,
     // enemy update
     for (Enemy& enemy : enemies) {
         enemy.update(arena, player, dt, bullets);
-    }
-    for(Enemy& enemy : enemies){
-        Vec2& world_pos = enemy.world_pos;
+        if (enemy.fsm.state != EnemyState::ENGAGE) {
+            continue;
+        }
+        // try to stop enemies standingon top of eachother
         for(Enemy& e : enemies){
-            if(&enemy == &e){
-                continue;
-            }
-             float size = e.size;
-            Vec2 enemy_top_left = centre_to_top_left(world_pos,size);
+                if(&enemy == &e){
+                    continue;
+                }
+            float size = e.size;
+            Vec2 enemy_top_left = centre_to_top_left(enemy.world_pos,size);
             Vec2 other = centre_to_top_left(e.world_pos,size);
             
             bool overlap = CheckCollisionRecs({enemy_top_left.x,enemy_top_left.y,size,size},{other.x,other.y,size,size});
             if(overlap){
-                Vec2 dir = world_pos - e.world_pos;
+                Vec2 dir = enemy.world_pos - e.world_pos;
                 dir.normalise();
-                Vec2 candidate_pos = world_pos + dir * 2;
+                Vec2 candidate_pos = enemy.world_pos + dir * 2;
                 if(valid_movement(arena,candidate_pos,e.size)){
-                    world_pos = candidate_pos;
+                    enemy.world_pos = candidate_pos;
                 }
             }
         }
     }
 }
+
 Entity* hit_entity(Player& player, std::vector<Enemy>& enemies, Bullet& bullet) {
     // loop over each enemy, and then the player. see if the bullet collides
     // check enemies

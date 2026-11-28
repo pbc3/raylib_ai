@@ -25,9 +25,21 @@ void Enemy::replan(Arena& arena, Vec2 goal_pos) {
     } else {
         new_path = dijkstra(arena, arena.vec2_to_tile(world_pos), tile);
     }
+
+
+
+
+    int cur_tile = -1;
+    if(cur_waypoint < cur_path.size()){
+        cur_tile = arena.vec2_to_tile(cur_path[cur_waypoint]);
+    }
+
     cur_path.clear();
     cur_waypoint = 0;
 
+    if(fsm.state == EnemyState::CHASE && new_path.size() > 1 && new_path[1] == cur_tile){
+        cur_waypoint = 1;
+    }
     if (new_path.empty()) {
         return;
     }

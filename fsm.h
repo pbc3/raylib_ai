@@ -29,6 +29,7 @@ struct EnemyStateMachine {
     float hp_per_sec = 5.0f;
 
     EnemyState state = EnemyState::PATROL;
+    
     void update_enemy_A(Enemy& agent, float dt, Arena& arena, Player& player,
                         std::vector<Bullet>& bullets);
     void update_enemy_B(Enemy& agent, float dt, Arena& arena, Player& player,
